@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEP &amp; STP File Viewer: Support</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="./" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="tr/" lang="tr">Türkçe</a></nav>
+<header>
+<img src="icon.png" alt="" width="80" height="80">
+<div>
+<h1>STEP &amp; STP File Viewer</h1>
+<p class="muted">Opens STEP files (.step, .stp) on your Mac. Needs macOS 14 or later.</p>
+</div>
+</header>
+<img class="shot" src="app-en.jpg" width="1440" height="900" alt="The app showing a bearing assembly, with the list of its parts on the left and its size on the right">
+
+<h2>Common questions</h2>
+
+<h3>How do I make STEP files open here when I double-click them?</h3>
+<p>In the app, choose STEP &amp; STP File Viewer &gt; Settings… and click “Open with STEP &amp; STP File Viewer” under Finder. If macOS doesn’t allow this, select a STEP file in Finder, choose File &gt; Get Info, pick the app under “Open with” and click “Change All”.</p>
+
+<h3>The space bar shows no preview in Finder</h3>
+<p>Open the app once, then try again. If there is still no preview, open System Settings &gt; General &gt; Login Items &amp; Extensions, and turn the app on under Quick Look. On macOS 14, look under Privacy &amp; Security &gt; Extensions. If another app on your Mac also previews STEP files, macOS may be using that one.</p>
+
+<h3>Can it open SLDPRT, CATPart or IGES files?</h3>
+<p>No, only STEP files. Most CAD programs can save a model as STEP.</p>
+
+<h3>The app says that my file is damaged</h3>
+<p>The file has errors, or it was not downloaded completely. The app shows the parts it could read and tells you what is missing. Download the file again, or ask for a new export from the CAD program.</p>
+
+<h3>My exported STL has the wrong size in another program</h3>
+<p>STL files carry no unit, so the other program has to guess. Most 3D printing programs expect millimeters. You can choose the unit when you export.</p>
+
+<h2>Contact</h2>
+<p>In the app, choose Help &gt; Send Feedback…. You can also <a href="https://github.com/muratayazoglu/stepviewer/issues">open an issue on GitHub</a>. Everyone can read issues there, so don’t attach files that others shouldn’t see.</p>
+</main>
+</body>
+</html>
