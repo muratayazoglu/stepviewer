@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEP &amp; STP File Viewer: Açık kaynak</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<nav><a href="./">Destek</a><a href="privacy.html">Gizlilik</a><a href="open-source.html" aria-current="page">Açık kaynak</a><a href="../open-source.html" lang="en">English</a></nav>
+<h1>Uygulamadaki açık kaynak</h1>
+<p class="lead">STEP &amp; STP File Viewer, STEP dosyalarını <strong>Open CASCADE Technology 8.0.2</strong> (OCCT), © OPEN CASCADE SAS ile okur. OCCT, <a href="../licenses/OCCT_LGPL_EXCEPTION.txt">Open CASCADE istisnasıyla</a> <a href="../licenses/LICENSE_LGPL_21.txt">GNU Lesser General Public License 2.1</a> altında kullanılır. Uygulamada değiştirilmeden, ayrı bir framework olarak bulunur.</p>
+<p>Bu lisans size OCCT’yi değiştirme, uygulamayı değiştirdiğiniz sürümle çalıştırma ve bu değişikliklerdeki hataları ayıklamak için uygulamada tersine mühendislik yapma hakkı verir. Gereken her şey bu sayfada.</p>
+
+<h2>Kaynak kodu</h2>
+<ul>
+<li><a href="https://github.com/muratayazoglu/stepviewer/releases/download/occt-8.0.2/occt-V8_0_2.tar.gz">OCCT 8.0.2 kaynak kodu</a> (45 MB), uygulamada kullanıldığı hâliyle. <a href="https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V8_0_2">Özgün sürümün</a> değiştirilmemiş kopyasıdır.<br>SHA-256: <code>4b3ecaa559cd4f772a8a763668ca692bf79a36b05c41e8871139eb8d4625de9c</code></li>
+<li><a href="https://github.com/muratayazoglu/stepviewer/blob/main/scripts/build-occt.sh">Derleme betiği</a>, uygulama için kullanılanın aynısı. Aynı lisansla kullanabilirsiniz.</li>
+</ul>
+
+<h2>Kendi sürümünüzü derleme</h2>
+<p>Apple’ın Komut Satırı Araçları, <a href="https://cmake.org">CMake</a> ve <a href="https://ninja-build.org">Ninja</a> gerekir. Terminal’de betiği ve kaynak kodunu indirin:</p>
+<pre><code>git clone https://github.com/muratayazoglu/stepviewer.git
+cd stepviewer
+mkdir -p ThirdParty/src
+curl -L -o ThirdParty/src/occt-V8_0_2.tar.gz \
+  https://github.com/muratayazoglu/stepviewer/releases/download/occt-8.0.2/occt-V8_0_2.tar.gz
+tar xzf ThirdParty/src/occt-V8_0_2.tar.gz -C ThirdParty/src</code></pre>
+<p><code>ThirdParty/src/OCCT-8_0_2</code> içinde istediğinizi değiştirip Mac’iniz için derleyin:</p>
+<pre><code>ARCHS=$(uname -m) scripts/build-occt.sh</code></pre>
+<p>Sonuç <code>ThirdParty/OCCT.framework</code> olur. Uygulamanın çağırdığı işlevlerin adları ve parametreleri aynı kaldıkça uygulamayla çalışır.</p>
+
+<h2>Uygulamada kullanma</h2>
+<p>Uygulamadan çıkın. Aynı klasördeyken uygulamanın bir kopyasını masaüstüne alın, kendi framework’ünüzü içine koyun ve kopyayı yeniden imzalayın:</p>
+<pre><code>cp -R "/Applications/STEP &amp; STP File Viewer.app" ~/Desktop/
+rm -rf ~/Desktop/"STEP &amp; STP File Viewer.app"/Contents/PlugIns
+rm -rf ~/Desktop/"STEP &amp; STP File Viewer.app"/Contents/Frameworks/OCCT.framework
+cp -R ThirdParty/OCCT.framework ~/Desktop/"STEP &amp; STP File Viewer.app"/Contents/Frameworks/
+codesign --force --deep --sign - ~/Desktop/"STEP &amp; STP File Viewer.app"</code></pre>
+<p>Masaüstündeki kopyayı açın. App Store’dan gelen uygulama olduğu gibi kalır.</p>
+<ul>
+<li>Kopyada Finder önizlemesi ve simgeleri yoktur, çünkü macOS bunları yalnızca korumalı alanda (sandbox) çalıştırır, yeni imza ise bu korumayı kaldırır. Önizlemeler App Store sürümünden gelmeye devam eder.</li>
+<li>Korumalı alan olmayınca kopya, dosyalarınızı diğer programlar gibi okuyup değiştirebilir. Yalnızca güvendiğiniz kaynak kodunu derleyin.</li>
+</ul>
+<p>Bir sorun olursa <a href="https://github.com/muratayazoglu/stepviewer/issues">GitHub’da kayıt açın</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEP &amp; STP File Viewer: Open source</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="./">Support</a><a href="privacy.html">Privacy</a><a href="open-source.html" aria-current="page">Open source</a><a href="tr/open-source.html" lang="tr">Türkçe</a></nav>
+<h1>Open source in this app</h1>
+<p class="lead">STEP &amp; STP File Viewer reads STEP files with <strong>Open CASCADE Technology 8.0.2</strong> (OCCT), © OPEN CASCADE SAS. OCCT is used under the <a href="licenses/LICENSE_LGPL_21.txt">GNU Lesser General Public License 2.1</a> with the <a href="licenses/OCCT_LGPL_EXCEPTION.txt">Open CASCADE exception</a>. The app contains it unmodified, as a separate framework.</p>
+<p>The license gives you the right to change OCCT, to run this app with your changed version, and to reverse engineer the app to debug such changes. Everything you need is on this page.</p>
+
+<h2>Source code</h2>
+<ul>
+<li><a href="https://github.com/muratayazoglu/stepviewer/releases/download/occt-8.0.2/occt-V8_0_2.tar.gz">OCCT 8.0.2 source code</a> (45 MB), exactly as used in the app. It is an unchanged copy of the <a href="https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V8_0_2">original release</a>.<br>SHA-256: <code>4b3ecaa559cd4f772a8a763668ca692bf79a36b05c41e8871139eb8d4625de9c</code></li>
+<li><a href="https://github.com/muratayazoglu/stepviewer/blob/main/scripts/build-occt.sh">Build script</a>, the one used for the app. You may use it under the same license.</li>
+</ul>
+
+<h2>Build your own version</h2>
+<p>You need Apple’s Command Line Tools, <a href="https://cmake.org">CMake</a> and <a href="https://ninja-build.org">Ninja</a>. Get the script and the source code in Terminal:</p>
+<pre><code>git clone https://github.com/muratayazoglu/stepviewer.git
+cd stepviewer
+mkdir -p ThirdParty/src
+curl -L -o ThirdParty/src/occt-V8_0_2.tar.gz \
+  https://github.com/muratayazoglu/stepviewer/releases/download/occt-8.0.2/occt-V8_0_2.tar.gz
+tar xzf ThirdParty/src/occt-V8_0_2.tar.gz -C ThirdParty/src</code></pre>
+<p>Change what you like in <code>ThirdParty/src/OCCT-8_0_2</code>, then build it for your Mac:</p>
+<pre><code>ARCHS=$(uname -m) scripts/build-occt.sh</code></pre>
+<p>The result is <code>ThirdParty/OCCT.framework</code>. It works with the app as long as the functions the app calls keep their names and parameters.</p>
+
+<h2>Use it in the app</h2>
+<p>Quit the app. Then, in the same folder, make a copy of the app on your desktop, put your framework into it and sign it again:</p>
+<pre><code>cp -R "/Applications/STEP &amp; STP File Viewer.app" ~/Desktop/
+rm -rf ~/Desktop/"STEP &amp; STP File Viewer.app"/Contents/PlugIns
+rm -rf ~/Desktop/"STEP &amp; STP File Viewer.app"/Contents/Frameworks/OCCT.framework
+cp -R ThirdParty/OCCT.framework ~/Desktop/"STEP &amp; STP File Viewer.app"/Contents/Frameworks/
+codesign --force --deep --sign - ~/Desktop/"STEP &amp; STP File Viewer.app"</code></pre>
+<p>Open the copy on your desktop. The app from the App Store stays as it was.</p>
+<ul>
+<li>The copy has no Finder previews and icons, because macOS runs those only in its sandbox, which the new signature removes. They keep coming from the App Store version.</li>
+<li>Without the sandbox, the copy can read and change your files like any other program. Only build from source code you trust.</li>
+</ul>
+<p>If something doesn’t work, <a href="https://github.com/muratayazoglu/stepviewer/issues">open an issue on GitHub</a>.</p>
+</main>
+</body>
+</html>
